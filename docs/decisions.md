@@ -84,3 +84,9 @@ This document records architectural, technical, and operational decisions agreed
 ## Project decisions
 
 _Add every decision approved in this project here, in the same commit as the change._
+
+- Tenant = one library. tenantId always comes from the JWT. branchId is modelled from day one, MVP uses a single branch.
+- MVP is a single Library Owner panel. No student login and no payment gateway in MVP. Students are per-library records, not user accounts.
+- Owners collect fees directly (cash or own UPI). The app only records payments.
+- Money is stored as integer paise. Payments are an append-only ledger; corrections are reversal entries.
+- Optional rules enabled: multi-tenancy and money.

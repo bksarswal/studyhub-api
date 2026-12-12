@@ -104,37 +104,68 @@ Then run typecheck, lint, test and build. Finally compare the new module with `s
 ## Part B — Project master prompt (fill in for each project)
 
 ### Project Vision
-<What the product is, who it is for, what makes it different, and who the first customer is.>
+StudyHub is a SaaS for self-study libraries. Each library (tenant) gets an Owner panel to manage seats, shifts, students, fees and attendance, replacing paper registers and WhatsApp follow-ups. MVP serves one pilot library owner. Fees are collected by the owner directly (cash or own UPI); the app only records payments and tracks dues. No student login and no payment gateway in MVP.
 
 ### Tech Stack
-Template default: Node.js, Express, TypeScript, MongoDB, Mongoose. List only what this project adds or changes (queue, storage, email, payments, cloud, deployment).
-- 
+Template default. No additions for MVP (no queue, storage or payments).
 
 ### Optional rules to enable
-List the files from `docs/optional-rules/` that apply to this project (api: `multi-tenancy`, `money`; web: `money`). Leave empty if none.
-- 
+- multi-tenancy
+- money
 
 ### Architecture Principles (project specific)
-Numbered decisions that are specific to this project (tenancy, money handling, transactions, offline behaviour, security basics, observability). Do not repeat the template rules from Part A.
-1. 
+1. Tenant = one library. tenantId comes only from the JWT. branchId is modelled on every tenant document from day one, but MVP uses a single branch.
+2. Roles in MVP: OWNER and STAFF (staff permissions minimal at first). SUPER_ADMIN exists in the model; tenants are created by a seed script until the Super Admin sprint.
+3. Students are per-library records, not user accounts. Student phone is unique per tenant, not globally.
+4. A seat can be held by only one active membership per shift at a time. Allocation and release happen inside a transaction (replica set). Conflict checks live in the service layer, with tests for concurrent requests.
+5. Money is integer paise. Payments are an append-only ledger: no edit or delete, corrections are reversal entries with a reason. Every payment stores method (CASH or UPI), optional reference, collected-by and date.
+6. Dues are always computed from memberships and payments, never stored as a free-typed number.
+7. All dates use the library's local timezone (IST) for expiry, shifts and attendance. The expiry rule is defined once in a shared date utility with heavy tests.
+8. Students are soft-deleted only. Personal data kept minimal (name, phone, optional guardian, ID type and number as text). No file uploads in MVP.
+9. Every sensitive action (payment, reversal, seat change, student exit) writes an audit entry with who, when and tenant.
 
 ### Development Rules (project specific)
-Only rules that go beyond Part A.
-- 
+- Every module needs a test proving tenant A cannot read or change tenant B's data.
+- Every list endpoint is paginated and filterable from the start.
+- Nothing from V2/V3 (online payments, WhatsApp automation, biometric, marketplace, student app) is built unless approved.
 
 ### Product Roadmap
-One block per sprint: name, scope, and a one-line **Deliverable**. Add a gate (for example a pilot with a real customer) where the plan must pause for feedback.
 
-#### Sprint 1 - <name>
-<scope>
-**Deliverable:** 
+#### Sprint 0 - Project hygiene
+Rename starter to StudyHub, add CI workflow, create dev and staging branches.
+**Deliverable:** Clean green baseline on dev with correct project names.
 
-#### Sprint 2 - <name>
-<scope>
-**Deliverable:** 
+#### Sprint 1 - auth-tenancy
+Tenant (library) model, owner login, refresh tokens, roles, authenticate/authorize, shared tenant plugin.
+**Deliverable:** Owner logs in; tenant isolation proven by tests.
+
+#### Sprint 2 - library-setup
+Halls, seats, shifts, fee plans.
+**Deliverable:** Owner configures the library layout and pricing.
+
+#### Sprint 3 - students-admission
+Student records, admission, membership with seat + shift allocation, conflict prevention, seat change, pause, exit.
+**Deliverable:** Owner admits a student and assigns a seat without double booking.
+
+#### Sprint 4 - fees-payments
+Record payments (cash/UPI), partial and advance payments, receipts, reversals, dues per student.
+**Deliverable:** Owner collects fees and sees accurate dues.
+
+#### Sprint 5 - renewals-dashboard
+Expiring and expired memberships, defaulters list, seat auto-release after grace period, owner dashboard.
+**Deliverable:** Owner sees who to chase today and how the library is doing.
+**GATE:** Pilot with 1 to 2 real libraries. Pause for feedback before Sprint 6.
+
+#### Sprint 6 - attendance-reports
+Manual attendance (check-in/out, auto check-out at closing), expense entry, basic reports with export.
+**Deliverable:** Daily attendance and monthly report for the owner.
+
+#### Sprint 7 - super-admin
+Tenant onboarding and approval, SaaS plans, suspend/reactivate, platform overview.
+**Deliverable:** Super Admin can onboard and manage libraries without a seed script.
 
 ### Progress log (Antigravity appends one line per finished sprint or module)
-- 
+-
 
 ---
 
