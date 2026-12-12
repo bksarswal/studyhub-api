@@ -58,9 +58,9 @@ export function getOpenAPIDocument(): OpenAPIDocument {
   return generator.generateDocument({
     openapi: '3.1.0',
     info: {
-      title: 'API Starter',
+      title: 'StudyHub API',
       version: packageJson.version,
-      description: packageJson.description ?? 'API Starter',
+      description: packageJson.description ?? 'StudyHub API',
     },
     servers: [
       {

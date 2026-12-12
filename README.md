@@ -1,6 +1,6 @@
-# Backend API Starter
+# StudyHub API
 
-Production-ready backend REST API starter template built with Node.js, Express 5, TypeScript, and MongoDB.
+Backend REST API for StudyHub built with Node.js, Express 5, TypeScript, and MongoDB.
 
 ---
 

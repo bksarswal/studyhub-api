@@ -1,7 +1,7 @@
 {
-  "name": "api-starter",
+  "name": "studyhub-api",
   "version": "0.1.0",
-  "description": "Production-ready Express.js, TypeScript & MongoDB API Starter",
+  "description": "StudyHub backend REST API built with Node.js, Express 5, TypeScript, and MongoDB",
   "type": "module",
   "engines": {
     "node": ">=20.0.0",

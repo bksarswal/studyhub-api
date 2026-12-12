@@ -10,7 +10,7 @@ describe('OpenAPI 3.1 Setup', () => {
     expect(document.openapi).toBe('3.1.0');
     expect(document.info).toEqual(
       expect.objectContaining({
-        title: 'API Starter',
+        title: 'StudyHub API',
         version: expect.any(String),
       }),
     );
@@ -30,7 +30,7 @@ describe('OpenAPI 3.1 Setup', () => {
       expect.objectContaining({
         openapi: '3.1.0',
         info: expect.objectContaining({
-          title: 'API Starter',
+          title: 'StudyHub API',
         }),
       }),
     );
