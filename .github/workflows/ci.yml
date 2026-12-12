@@ -2,13 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [dev, staging, main]
   pull_request:
-    branches: [main]
+    branches: [dev, staging, main]
 
 jobs:
-  validate:
-    name: Lint, Typecheck, Test & Build
+  ci:
+    name: ci
     runs-on: ubuntu-latest
     env:
       NODE_ENV: test
